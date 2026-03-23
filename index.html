@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elementary Tech Resource Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { background-color: #4f46e5; color: white; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+            <div>
+                <h1 class="text-4xl font-black text-slate-900 mb-2 tracking-tight">
+                    Self-Paced Tech <span class="text-indigo-600">Resources</span>
+                </h1>
+                <p class="text-slate-600 max-w-xl">
+                    Curated beginner-friendly materials for learners aged 6-12 to master coding, app building, and 3D design.
+                </p>
+            </div>
+            <div class="flex bg-white p-1 rounded-xl shadow-sm border border-slate-200">
+                <button onclick="switchTab('mblock')" id="btn-mblock" class="tab-btn px-6 py-2 rounded-lg text-sm font-bold transition-all tab-active">
+                    mBlock
+                </button>
+                <button onclick="switchTab('thunkable')" id="btn-thunkable" class="tab-btn px-6 py-2 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-indigo-600">
+                    Thunkable
+                </button>
+                <button onclick="switchTab('tinkercad')" id="btn-tinkercad" class="tab-btn px-6 py-2 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-indigo-600">
+                    Tinkercad
+                </button>
+            </div>
+        </div>
+
+        <!-- mBlock Section -->
+        <div id="content-mblock" class="tab-content space-y-4">
+            <div class="mb-8 p-6 rounded-2xl bg-blue-600 text-white shadow-lg">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <h2 class="text-3xl font-bold">mBlock</h2>
+                </div>
+                <p class="text-white/90 max-w-3xl leading-relaxed">
+                    Best for Scratch-style storytelling, games, and robotics. It bridges the gap between block-based coding and real hardware interaction.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-mblock"></div>
+        </div>
+
+        <!-- Thunkable Section -->
+        <div id="content-thunkable" class="tab-content space-y-4 hidden">
+            <div class="mb-8 p-6 rounded-2xl bg-emerald-600 text-white shadow-lg">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <h2 class="text-3xl font-bold">Thunkable</h2>
+                </div>
+                <p class="text-white/90 max-w-3xl leading-relaxed">
+                    Best for building 'real apps' for mobile and web. It uses drag-and-drop components combined with logic blocks for immediate deployment.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-thunkable"></div>
+        </div>
+
+        <!-- Tinkercad Section -->
+        <div id="content-tinkercad" class="tab-content space-y-4 hidden">
+            <div class="mb-8 p-6 rounded-2xl bg-orange-600 text-white shadow-lg">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h2 class="text-3xl font-bold">Tinkercad</h2>
+                </div>
+                <p class="text-white/90 max-w-3xl leading-relaxed">
+                    Best for hands-on 3D design, simulated electronics, and generative coding. Ideal for STEM integration and spatial reasoning.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-tinkercad"></div>
+        </div>
+
+        <!-- Pro-Tip -->
+        <div class="mt-12 p-8 bg-indigo-50 rounded-2xl border border-indigo-100">
+            <h3 class="text-xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                Pro-Tip for Self-Paced Learning
+            </h3>
+            <p class="text-indigo-800 leading-relaxed text-sm">
+                Independent success rises sharply when students see a "win" in the first 10 minutes. 
+                Start with the <strong>"Quick Start"</strong> or <strong>"Starter Guides"</strong> for each platform. 
+                Encourage students to "remix" existing projects—changing colors or characters—before building from scratch.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const resources = {
+            mblock: [
+                { title: "Learning Resources Hub", type: "Official Portal", age: "7-12", url: "https://mblock.cc/pages/resources", desc: "Central portal including a beginner guide PDF and an 8-unit lesson-plan pack." },
+                { title: "mBlock 5 Quick Start", type: "Tutorial", age: "7-12", url: "https://support.makeblock.com/hc/en-us/articles/21450522307479-Quick-Start", desc: "Walkthrough explaining the split between device programming and sprite programming." },
+                { title: "Make a Sprite Move", type: "Tutorial", age: "6-10", url: "https://support.makeblock.com/hc/en-us/articles/4410674227863-Make-a-Sprite-Move-on-mBlock-5", desc: "Step-by-step 'first win' using green flag and motion blocks." },
+                { title: "Add Sounds & Costumes", type: "Tutorial", age: "6-10", url: "https://support.makeblock.com/hc/en-us/articles/4410676168343-Add-Sounds-and-Costumes-on-mBlock-5", desc: "Concrete tutorial for adding sounds and costumes—great for younger students." },
+                { title: "Program a Device", type: "Hardware", age: "9-12", url: "https://support.makeblock.com/hc/en-us/articles/4410698060695-Program-a-Device-on-mBlock-5", desc: "Introduces connecting a device and explains Live vs Upload modes." },
+                { title: "mBlock 5 Overview Guide", type: "Guide", age: "8-12", url: "https://www.makeblock.com/pages/software", desc: "Official software overview explaining Scratch 3.0 support and robotics." }
+            ],
+            thunkable: [
+                { title: "Getting Started Guide", type: "Official Guide", age: "9-12", url: "https://docs.thunkable.com/getting-started/get-started", desc: "Overview of templates vs starting from scratch, and interface basics." },
+                { title: "Snap to Place Checklist", type: "Onboarding", age: "8-12", url: "https://docs.thunkable.com/snap-to-place/get-started", desc: "A clear 4-step checklist for making a first app from sign-in to testing." },
+                { title: "Thunkable Academy Intro", type: "Course", age: "9-12", url: "https://docs.thunkable.com/getting-started/sample-apps-and-tutorials/video-tutorials/thunkable-academy/building-your-first-thunkable-app/getting-started-with-thunkable", desc: "Build a simple multi-screen navigation app with this module." },
+                { title: "Scavenger Hunt App", type: "Hour of Code", age: "9-12", url: "https://docs.thunkable.com/getting-started/sample-apps-and-tutorials/video-tutorials/hour-of-code/2022-build-a-scavenger-hunt-app", desc: "Create a list and check off items by taking pictures on a device." },
+                { title: "Translator + TTS", type: "Hour of Code", age: "10-12", url: "https://docs.thunkable.com/getting-started/sample-apps-and-tutorials/video-tutorials/hour-of-code/2023-build-a-translator-and-text-to-speech-app", desc: "Build a translator app that reads translations aloud." },
+                { title: "My Device Can Talk", type: "Lesson Plan", age: "9-12", url: "https://us1.discourse-cdn.com/flex015/uploads/thunkable/original/3X/b/e/be535703dabf5801e37e50371b0db0802bb9dcd5.pdf", desc: "Printable 2-page lesson walking students through a TTS app build." }
+            ],
+            tinkercad: [
+                { title: "3D Design Starter Guide", type: "Printable PDF", age: "8-12", url: "https://assets.ctfassets.net/jl5ii4oqrdmc/4nMtGEji53o3n7V2KJKG7a/0b1818fdecff4868bebc74ebeaf925cf/Tinkercad_Getting_Started_Guide_printable.pdf", desc: "Introduces basics and points to starter projects and the community gallery." },
+                { title: "Guide to Circuits", type: "Printable PDF", age: "10-12", url: "https://assets.ctfassets.net/jl5ii4oqrdmc/4sMFqe3rDlbUymJt0I4yh/85a4487f7fe274e74c19870ae4679fc1/tinkercad-guides_circuits-Printable.pdf", desc: "Explains how to connect and code virtual circuits using simulations." },
+                { title: "Create Your Own Avatar", type: "Lesson Plan", age: "9-12", url: "https://assets.ctfassets.net/jl5ii4oqrdmc/7M8BVCq37lse5iazUn0998/bdc777522b5663175856244b0b68736d/edc72c23.pdf", desc: "Grades 4-7 plan: students plan in 2D then build a 3D character avatar." },
+                { title: "Design Your Dream Room", type: "Lesson Plan", age: "10-12", url: "https://assets.ctfassets.net/jl5ii4oqrdmc/5NKSeP0IaGAk3xwzSoyDJb/72e352ea37862bfae7a0b5596e79817a/100a2d24.pdf", desc: "Grades 5-8 combining measurement, scaling, and spatial reasoning." },
+                { title: "Codeblocks Intro", type: "Interactive", age: "9-12", url: "https://www.tinkercad.com/codeblocks", desc: "Starter activities to help new users 'learn the moves' of computational design." },
+                { title: "Arduino with Circuits", type: "Video Series", age: "10-12", url: "https://www.youtube.com/playlist?list=PLV6cmKvnKRs5geApVORPW79U6s3wpa0Ht", desc: "Official playlist teaching LEDs and sensors using virtual Arduino boards." }
+            ]
+        };
+
+        function renderResources() {
+            for (const [key, items] of Object.entries(resources)) {
+                const grid = document.getElementById(`grid-${key}`);
+                grid.innerHTML = items.map(res => `
+                    <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition-shadow group flex flex-col h-full">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600 uppercase tracking-wider">${res.type}</span>
+                            <span class="text-xs font-bold text-indigo-600">Ages ${res.age}</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">${res.title}</h4>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">${res.desc}</p>
+                        <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:underline gap-1 mt-auto">
+                            View Resource 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-500');
+            });
+
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-500');
+        }
+
+        window.onload = renderResources;
+    </script>
+</body>
+</html>
